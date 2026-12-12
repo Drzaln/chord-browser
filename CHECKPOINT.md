@@ -25,6 +25,15 @@ only the current position within it.
 | **Tests**                        | **1,264 passing** (`scripts/prepush.sh`, per target, 196 suites), measured 2026-11-12                                                                |
 | **Schema**                       | **v15** — … `v12_credentials`, `v13_credential_never_save`, `v14_tab_custom_title`, `v15_window_blank_spaces`                                                                                                      |
 
+**Cross-device sync accepted (2026-12-12).** No code yet. [ADR 029](docs/adr/029-cross-device-sync.md)
+and [docs/design/cross-device-sync.md](docs/design/cross-device-sync.md) define an
+opt-in, zero-server sync for non-private Spaces, folders, pinned/favourite
+single-pane tabs and history, exchanged as an encrypted `.mhsync` file first and
+over Tailscale/LAN second. Cookies/sessions, credentials, settings, permissions,
+extensions and ephemeral tabs never sync. Implementation is broken into epic
+`webkit-arc-like-browser-2c0`; start with `2c0.2` (core), not a whole-profile
+copy.
+
 **Routing rules and site overrides (2026-10-23).** Two per-site tools in
 **Settings → Sites**, both non-spec and user-requested, with their own ADRs.
 

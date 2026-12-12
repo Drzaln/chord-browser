@@ -403,6 +403,7 @@ Packages/              All logic, as a Swift package (ChordPackages)
   Tests/                 One test suite per source module
 scripts/               prepush.sh (local CI), soak.sh (memory soak harness)
 docs/adr/              Architecture Decision Records
+docs/design/           Long-form design proposals (password vault, cross-device sync)
 BROWSER_SPEC.md        The full specification (read this first)
 CHECKPOINT.md          Living status log, updated with the work it describes
 SMOKE.md               Manual smoke-test checklists and soak measurements

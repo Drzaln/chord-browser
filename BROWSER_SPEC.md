@@ -47,9 +47,12 @@ deliberately small and closed — it replicates only what I actually use in Arc:
 | 6 | Little Chord | Links from other apps open in a floating panel, promotable to a real tab |
 | 7 | Extensions | WKWebExtension-hosted MV3 extensions, loaded from prepared directories (raw ZIP kept beside) |
 
-**Explicit non-goals.** No AI features. No Easels/Notes. No cross-device sync in
-v1. No iOS target. No Windows/Linux. No Chrome Web Store integration. No
-telemetry of any kind.
+**Explicit non-goals.** No AI features. No Easels/Notes. No iOS target. No
+Windows/Linux. No Chrome Web Store integration. No telemetry of any kind.
+
+Cross-device sync is opt-in, zero-server, and limited to the records defined in
+[ADR 029](docs/adr/029-cross-device-sync.md); it never syncs WebKit session data
+(cookies, storage, cache) or credentials.
 
 ---
 
