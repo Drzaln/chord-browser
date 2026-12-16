@@ -208,6 +208,7 @@ see the `chord-browser-youtube-ads` skill for the upkeep procedure.
 - The container's clip radius is retunable at runtime (`WebSurfaceContainerView.setCornerRadius`) for the **edge-to-edge fullscreen** state (sidebar collapsed in native fullscreen): `RootView` threads `contentInset`/`contentCornerRadius` (both 0 then) to `PaneCard`, which calls `TabStore.setContentCornerRadius(_:for:)`; the engine applies it live and caches it per pane (`paneCornerRadii`, cleared in `forget`) for lazily-built views. Per pane, not engine-wide, so one window's state cannot square another's corners.
 - `WKWebView`'s default UA has no `Version/` or `Safari/` token — must set `applicationNameForUserAgent`.
 - `WKFindResult` reports only `matchFound` — no total/index. "3 of 12" not buildable.
+- **macOS `WKWebView` has no file picker of its own**: without `webView(_:runOpenPanelWith:initiatedByFrame:completionHandler:)` on the UI delegate, a file input click behaves as Cancel (`WKUIDelegate.h`). `NavigationCoordinator` forwards the request to `FileUploadPanel` (sheet on the pane's window, `NSOpenPanel`; `allowsDirectories` means folder-only, `allowsMultipleSelection` maps through). A UI delegate that doesn't implement it — e.g. an extension popup — still swallows uploads.
 - `decidePlaceholderPolicy` is iOS-only, does not exist on macOS.
 - `WKProcessPool` deprecated in macOS 12 — process sharing follows the data store now.
 - Apple's `url-filter` engine rejects disjunctions in regex patterns.

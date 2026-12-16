@@ -480,6 +480,20 @@ extension NavigationCoordinator: WKScriptMessageHandlerWithReply {
 
 extension NavigationCoordinator: WKUIDelegate {
 
+    /// A page's `<input type="file">` — LocalSend, Instagram, etc.
+    ///
+    /// WebKit on macOS does not show a picker of its own: without this method
+    /// the click behaves as Cancel (WKUIDelegate.h), so file uploads silently
+    /// do nothing. Hand the page's parameters to `FileUploadPanel`.
+    func webView(
+        _ webView: WKWebView,
+        runOpenPanelWith parameters: WKOpenPanelParameters,
+        initiatedByFrame frame: WKFrameInfo,
+        completionHandler: @escaping @MainActor ([URL]?) -> Void
+    ) {
+        FileUploadPanel.present(parameters, for: webView, completionHandler: completionHandler)
+    }
+
     /// `target="_blank"` and `window.open`. Returning a real `WKWebView` — not
     /// `nil` plus a separate store-opened tab — keeps the page's `window.open()`
     /// reference alive (so OAuth login like Shopee's Google button can poll it

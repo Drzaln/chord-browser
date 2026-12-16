@@ -25,6 +25,16 @@ only the current position within it.
 | **Tests**                        | **1,264 passing** (`scripts/prepush.sh`, per target, 196 suites), measured 2026-11-12                                                                |
 | **Schema**                       | **v15** — … `v12_credentials`, `v13_credential_never_save`, `v14_tab_custom_title`, `v15_window_blank_spaces`                                                                                                      |
 
+**File inputs work (2026-12-16).** WebKit on macOS shows no picker of its own:
+without `webView(_:runOpenPanelWith:initiatedByFrame:completionHandler:)` on
+the UI delegate a file input click behaves as Cancel, so LocalSend, Instagram
+web uploads and every other `<input type="file">` did nothing.
+`NavigationCoordinator` now forwards the request to `FileUploadPanel`, which
+maps `WKOpenPanelParameters` (multiple selection; `webkitdirectory` asks for a
+folder, not a file) to an `NSOpenPanel` sheet on the pane's window, with an
+app-modal fallback when the view has no window. `FileUploadPanelTests` pins the
+delegate selector and the panel configuration.
+
 **Cross-device sync accepted (2026-12-12).** No code yet. [ADR 029](docs/adr/029-cross-device-sync.md)
 and [docs/design/cross-device-sync.md](docs/design/cross-device-sync.md) define an
 opt-in, zero-server sync for non-private Spaces, folders, pinned/favourite

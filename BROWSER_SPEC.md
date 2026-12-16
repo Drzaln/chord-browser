@@ -785,6 +785,12 @@ each carries its own ADR or CHECKPOINT section for the reasoning.
   Find-only notes answer lookalikes that are not settings (appearance, page
   zoom, private windows, downloads, content blocking). Tests:
   `SettingsCatalogTests`.
+- **File uploads** (2026-12-16) — a page's `<input type="file">` opens the
+  native `NSOpenPanel` through the UI delegate (`FileUploadPanel` in
+  ChordEngine; multiple selection and `webkitdirectory` folder mode map from
+  `WKOpenPanelParameters`). Without `runOpenPanelWith` macOS WebKit behaves as
+  Cancel, so uploads on LocalSend, Instagram web and similar sites silently did
+  nothing.
 - **Localization** (gn0.7, 2026-11-12; non-spec: user-requested) — UI strings
   live in `ChordApp/Localizable.xcstrings` (English, Indonesian);
   `scripts/l10n.py check` gates them in prepush.

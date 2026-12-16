@@ -175,6 +175,14 @@ distribution.
       directly
 - [ ] The offline page does **not** show up in History (`Cmd+Y`)
 
+### File uploads (2026-12-16)
+
+- [ ] A page's **Choose File** opens the Mac's open panel as a sheet on the
+      window; picking a file attaches it (LocalSend / Instagram web image
+      upload)
+- [ ] A multiple-file input accepts several files
+- [ ] A directory input (`webkitdirectory`) opens a folder chooser
+
 ### Persistence
 
 - [ ] Quit and relaunch: tabs come back with titles and favicons
